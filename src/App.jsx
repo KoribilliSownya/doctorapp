@@ -9,8 +9,9 @@ import Addnewdoctor from './components/Addnewdoctor'
 import { Route, Routes } from 'react-router-dom'
 import Doctordetails from './components/Doctordetails'
 import Weather from './components/Weather'
+import { useState } from 'react'
+import Protectedroute from './components/Protectedroute'
 
-// import { useState } from 'react'
 // import { useEffect } from 'react'
 
 function App() {
@@ -19,16 +20,21 @@ function App() {
   // useEffect(()=>{
   //   console.log('request is senting')
   // },[val])
+  const[login,setLogin]=useState(false)
+  const{count,increment,decrement}=useCounter()
+
   return (
    <> 
    {/* <br />
    {count}
    <button onClick={()=>setVal(val+1)}>value increment</button>
    <button onClick={()=>setCount(count+1)}>increment</button> */}
+   <button onClick={()=>setLogin(true)}>Login Through this button</button>
+  
    <Navbar/>
    <Routes>
     <Route path='/' element={<Section/>}/>
-    <Route path='/adddoctor' element={<Addnewdoctor/>}/>
+    <Route path='/adddoctor' element={<Protectedroute login={login}><Addnewdoctor/></Protectedroute>}/>
     <Route path='/doctordetails/:id' element={<Doctordetails/>}/>
     <Route path='/Weather' element={<Weather/>}/>
    </Routes>
