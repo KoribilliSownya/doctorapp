@@ -1,6 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import Home from "./Home";
+import axios from "axios";
 function Addnewdoctor() {
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
@@ -9,7 +10,7 @@ function Addnewdoctor() {
   const [salary, setSalary] = useState("");
 
   const [newdoctor, setNewdoctor] = useState(null);
-  function handleform(e) {
+  async function handleform(e) {
     e.preventDefault();
     let formdetails = {
       id: Date.now(),
@@ -20,7 +21,25 @@ function Addnewdoctor() {
       salary,
     };
     setNewdoctor(formdetails);
+    axios.post('https://doc-back.onrender.com/doctors',formdetails)
+    alert('data posted to api')
     console.log(formdetails);
+  }
+  async function deldata(id) {
+    axios.delete(`https://doc-back.onrender.com/doctors/${id}`)
+    alert(id,'deleted successfully')
+    setNewdoctor('deleted')
+  }
+  async function update(id) {
+    let data={
+      name:'Peter',
+      age:40,
+      salary:57890,
+      specialization:'lungs'
+    }
+    axios.put(`https://doc-back.onrender.com/doctors/${id}`,data)
+    alert(id+ 'updated')
+    setNewdoctor('updated')
   }
   return (
     <div>
@@ -58,7 +77,7 @@ function Addnewdoctor() {
         />
         <button type="submit">Add doctor</button>
       </form>
-      <Home newdoctor={newdoctor} />
+      <Home update={update} deldata={deldata} newdoctor={newdoctor} />
     </div>
   );
 }
