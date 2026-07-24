@@ -12,6 +12,7 @@ import Weather from './components/Weather'
 import { useState } from 'react'
 import Protectedroute from './components/Protectedroute'
 import useCounter from './components/useCounter'
+import Doctorprovider from './components/Doctorprovider'
 
 // import { useEffect } from 'react'
 
@@ -38,7 +39,7 @@ function App() {
    <Navbar/>
    <Routes>
     <Route path='/' element={<Section/>}/>
-    <Route path='/adddoctor' element={<Protectedroute login={login}><Addnewdoctor/></Protectedroute>}/>
+    <Route path='/adddoctor' element={<Protectedroute login={login}><Doctorprovider><Addnewdoctor/></Doctorprovider></Protectedroute>}/>
     <Route path='/doctordetails/:id' element={<Doctordetails/>}/>
     <Route path='/Weather' element={<Weather/>}/>
    </Routes>

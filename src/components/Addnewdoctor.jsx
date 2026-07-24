@@ -2,14 +2,18 @@ import React from "react";
 import { useState } from "react";
 import Home from "./Home";
 import axios from "axios";
+import { DoctorContext } from "./Doctorprovider";
+import { useContext } from "react";
+
 function Addnewdoctor() {
+  const {setNewdoctor}=useContext(DoctorContext)
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [gender, setGender] = useState("");
   const [specialization, setSpecialization] = useState("");
   const [salary, setSalary] = useState("");
 
-  const [newdoctor, setNewdoctor] = useState(null);
+  //const [newdoctor, setNewdoctor] = useState(null);
   async function handleform(e) {
     e.preventDefault();
     let formdetails = {
@@ -25,22 +29,22 @@ function Addnewdoctor() {
     alert('data posted to api')
     console.log(formdetails);
   }
-  async function deldata(id) {
-    axios.delete(`https://doc-back.onrender.com/doctors/${id}`)
-    alert(id,'deleted successfully')
-    setNewdoctor('deleted')
-  }
-  async function update(id) {
-    let data={
-      name:'Peter',
-      age:40,
-      salary:57890,
-      specialization:'lungs'
-    }
-    axios.put(`https://doc-back.onrender.com/doctors/${id}`,data)
-    alert(id+ 'updated')
-    setNewdoctor('updated')
-  }
+  // async function deldata(id) {
+  //   axios.delete(`https://doc-back.onrender.com/doctors/${id}`)
+  //   alert(id,'deleted successfully')
+  //   setNewdoctor('deleted')
+  // }
+  // async function update(id) {
+  //   let data={
+  //     name:'Peter',
+  //     age:40,
+  //     salary:57890,
+  //     specialization:'lungs'
+  //   }
+  //   axios.put(`https://doc-back.onrender.com/doctors/${id}`,data)
+  //   alert(id+ 'updated')
+  //   setNewdoctor('updated')
+  // }
   return (
     <div>
       <h1>Add New Doctor</h1>
@@ -77,7 +81,8 @@ function Addnewdoctor() {
         />
         <button type="submit">Add doctor</button>
       </form>
-      <Home update={update} deldata={deldata} newdoctor={newdoctor} />
+      {/* <Home update={update} deldata={deldata} newdoctor={newdoctor} /> */}
+      <Home />
     </div>
   );
 }

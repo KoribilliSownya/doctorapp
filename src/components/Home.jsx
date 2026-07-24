@@ -1,8 +1,11 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useContext } from "react";
 import Doctorcard from "./Doctorcard";
 import axios from "axios";
+import { DoctorContext } from "./Doctorprovider";
 
-function Home({ newdoctor,deldata,update }) {
+
+function Home() {
+  const {newdoctor}=useContext(DoctorContext)
   const [doctors, setDoctors] = useState([]);
   const [search, setSearch] = useState("");
   const [specialization, setSpecialization] = useState("");
@@ -56,8 +59,8 @@ function Home({ newdoctor,deldata,update }) {
           filtereddoctors.map((doctor) => {
             return (
               <Doctorcard
-              deldata={deldata}
-              update={update}
+              // deldata={deldata}
+              // update={update}
                 name={doctor.name}
                 key={doctor.id}
                 specialization={doctor.specialization}

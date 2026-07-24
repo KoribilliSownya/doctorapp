@@ -1,7 +1,11 @@
 import React from 'react'
 import { useNavigate } from 'react-router-dom'
+import { DoctorContext } from "./Doctorprovider";
+import { useContext } from "react";
 
-function Doctorcard({name,specialization,gender,id,deldata,update}) {
+
+function Doctorcard({name,specialization,gender,id}) {
+  const {deldata,update}=useContext(DoctorContext)
   const navigate=useNavigate()
   return (
     <div className='card'>
