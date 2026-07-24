@@ -11,6 +11,7 @@ import Doctordetails from './components/Doctordetails'
 import Weather from './components/Weather'
 import { useState } from 'react'
 import Protectedroute from './components/Protectedroute'
+import useCounter from './components/useCounter'
 
 // import { useEffect } from 'react'
 
@@ -25,6 +26,9 @@ function App() {
 
   return (
    <> 
+   {count}
+   <button onClick={increment}>inc</button>
+    <button onClick={decrement}>dec</button>
    {/* <br />
    {count}
    <button onClick={()=>setVal(val+1)}>value increment</button>
